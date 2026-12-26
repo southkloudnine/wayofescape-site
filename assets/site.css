@@ -241,6 +241,52 @@ footer.site p { margin: 6px 0; }
 }
 .preview figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 15px; }
 
+.story { margin: 28px 0 8px; }
+.story-frame { position: relative; }
+.story video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: var(--navy);
+}
+.story figcaption { margin-top: 10px; text-align: center; color: var(--muted); font-size: 15px; }
+.story-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+.story-play[hidden] { display: none; }
+.story-play::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--navy);
+  opacity: 0.94;
+}
+.story-play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-38%, -50%);
+  border-style: solid;
+  border-width: 14px 0 14px 23px;
+  border-color: transparent transparent transparent var(--on-navy);
+}
+.story-play:hover::before { opacity: 1; }
+.story-play:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
 .next-box {
   margin: 32px 0 8px;
   padding: 20px 22px;

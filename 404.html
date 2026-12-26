@@ -33,6 +33,38 @@
       <p class="lead">Break a habit with daily prayer and methods grounded in research. One habit at a time, one day at a time.</p>
       <p class="hero-cta"><a class="button" href="https://apps.apple.com/app/id6831724337">Get it free on the App Store</a></p>
     </section>
+    <figure class="story">
+      <div class="story-frame">
+        <video playsinline controls preload="none" poster="/assets/story-poster.jpg" aria-label="A 22-second film about Way of Escape: hands folding in prayer as sunlight comes in, then a look at the app">
+          <source src="/assets/story.mp4" type="video/mp4">
+        </video>
+        <button class="story-play" type="button" aria-label="Play the 22-second film with sound" hidden></button>
+      </div>
+      <figcaption>Watch the film · 22 seconds, with sound</figcaption>
+    </figure>
+    <script>
+      (function () {
+        var v = document.querySelector('.story video');
+        var b = document.querySelector('.story-play');
+        if (!v || !b) return;
+        v.controls = false;
+        b.hidden = false;
+        function start() { b.hidden = true; v.controls = true; }
+        b.addEventListener('click', function () {
+          start();
+          v.focus();
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+        v.addEventListener('play', start);
+        v.addEventListener('ended', function () { v.controls = false; v.load(); b.hidden = false; });
+      })();
+    </script>
+    <ul class="promises">
+      <li class="card"><h3>Start and end each day in prayer</h3><p>A prayer at each end of your day, and clear steps in between.</p></li>
+      <li class="card"><h3>Use methods backed by research</h3><p>If–then plans, trigger removal, urge surfing and more.</p></li>
+      <li class="card"><h3>Find grace when you slip</h3><p>A slip is not the end. Get up and keep going. Slips never erase your progress.</p></li>
+    </ul>
     <figure class="preview">
       <video muted loop playsinline controls preload="metadata" poster="/assets/app-preview-poster.jpg" aria-label="A 30-second look at Way of Escape: daily prayer, catching a habit, riding out an urge, slow breathing, grace after a slip, and progress">
         <source src="/assets/app-preview.mp4" type="video/mp4">
@@ -48,11 +80,6 @@
         if (p && p.catch) p.catch(function () { v.controls = true; });
       })();
     </script>
-    <ul class="promises">
-      <li class="card"><h3>Start and end each day in prayer</h3><p>A prayer at each end of your day, and clear steps in between.</p></li>
-      <li class="card"><h3>Use methods backed by research</h3><p>If–then plans, trigger removal, urge surfing and more.</p></li>
-      <li class="card"><h3>Find grace when you slip</h3><p>A slip is not the end. Get up and keep going. Slips never erase your progress.</p></li>
-    </ul>
     <a class="card link-card" href="/about/">
       <h3>About the creator</h3>
       <p>Why this app exists</p>
